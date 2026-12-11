@@ -55,7 +55,12 @@ class Inputs(BaseModel):
     runs_per_month: float = Field(gt=0, le=100_000)
     ai_share: float = Field(default=0.75, ge=0, le=1)  # share of an AI step's time the model takes over
     hourly_cost: float | None = Field(default=None, ge=0, le=10_000)  # what an hour of the person's time costs
-    currency: str = Field(default="USD", min_length=3, max_length=3)
+    currency: str = Field(default="USD", pattern=r"^[A-Za-z]{3}$")
+
+    @field_validator("currency")
+    @classmethod
+    def _upper(cls, v: str) -> str:
+        return v.upper()
 
 
 class StepSaving(BaseModel):

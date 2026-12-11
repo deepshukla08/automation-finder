@@ -64,7 +64,7 @@ def estimate(pmap: ProcessMap, inputs: Inputs) -> Estimate:
         hours_saved_per_month=round(hours_saved, 2),
         hours_left_per_month=round(hours_now - hours_saved, 2),
         value_per_month=value,
-        currency=inputs.currency.upper(),
+        currency=inputs.currency,
         per_step=per_step,
         formula=FORMULA,
         worked=worked,

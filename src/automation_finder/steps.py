@@ -50,6 +50,7 @@ def _minutes(text: str) -> tuple[str, float | None]:
 def _clean(piece: str) -> str:
     piece = _BULLET.sub("", piece.strip())
     piece = _LEAD_WORDS.sub("", piece).strip(" .;,")
+    piece = re.sub(r"[\s,]+(?:and|then|and then)$", "", piece, flags=re.I)
     return " ".join(piece.split())
 
 
