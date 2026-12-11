@@ -1,0 +1,8 @@
+.venv
+.git
+tools/n8n-check/node_modules
+tools/n8n-check/.defs
+**/__pycache__
+.pytest_cache
+.mypy_cache
+.ruff_cache
