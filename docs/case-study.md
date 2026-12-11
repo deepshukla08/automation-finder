@@ -30,8 +30,8 @@ in one screen:
 
 ## How I checked it
 
-- 109 automated tests (`uv run pytest -q`): splitter, classifier (rules and a fake model, including bad and missing
-  model output), estimator worked by hand, workflow generator and a structural validator with 21 broken-workflow cases,
+- 110 automated tests (`uv run pytest -q`): splitter, classifier (rules and a fake model, including bad and missing
+  model output), estimator worked by hand, workflow generator and a structural validator with 23 broken-workflow checks,
   API, proposal, Anthropic adapter request shape.
 - The three example workflows pass **n8n's own validator** (`validateWorkflow` from `@n8n/workflow-sdk` 0.42.7 with the
   2.49.9 node parameter schemas) with 0 errors and 0 warnings. I confirmed that check catches a wrong parameter value

@@ -114,6 +114,16 @@ def classify_step(text: str) -> tuple[Kind, bool, str]:
     return Kind.HUMAN, False, "Not clear enough to automate safely, so it stays with a person."
 
 
+def _with_trigger(pmap: ProcessMap) -> ProcessMap:
+    """An email or form trigger *is* the first step: mark it as the rule step that starts the workflow, so the
+    estimate and the generated workflow agree whatever the classifier said about that step."""
+    if pmap.trigger not in (Tool.EMAIL_IN, Tool.FORM):
+        return pmap
+    first = pmap.steps[0].model_copy(update={"kind": Kind.RULE, "tool": pmap.trigger, "approval": False,
+                                              "why": "This is what starts the workflow."})
+    return pmap.model_copy(update={"steps": [first, *pmap.steps[1:]]})
+
+
 class Classifier(Protocol):
     name: str
 
@@ -129,11 +139,7 @@ class RuleClassifier:
             kind, approval, why = classify_step(raw.text)
             tool = tool_for(raw.text) if kind is not Kind.HUMAN or approval else Tool.NONE
             out.append(Step(text=raw.text, kind=kind, tool=tool, why=why, minutes=raw.minutes or 0, approval=approval))
-        trigger = trigger_for(steps[0].text)
-        if trigger in (Tool.EMAIL_IN, Tool.FORM):  # the first step is the event that starts the run
-            out[0] = out[0].model_copy(update={"kind": Kind.RULE, "tool": trigger, "approval": False,
-                                               "why": "This is what starts the workflow."})
-        return ProcessMap(title=title, trigger=trigger, steps=out, source=self.name)
+        return _with_trigger(ProcessMap(title=title, trigger=trigger_for(steps[0].text), steps=out, source=self.name))
 
 
 PROMPT_VERSION = "map.v1"
@@ -222,7 +228,7 @@ class ModelClassifier:
         except ValueError:
             pass
         source = self.llm.name if used_model == len(out) else f"{self.llm.name}+rules"
-        return ProcessMap(title=title, trigger=trigger, steps=out, source=source)
+        return _with_trigger(ProcessMap(title=title, trigger=trigger, steps=out, source=source))
 
 
 def map_process(description: str, classifier: Classifier, title: str = "My process") -> ProcessMap:
