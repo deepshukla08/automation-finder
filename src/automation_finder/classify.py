@@ -49,7 +49,12 @@ _RULE_LEAD = re.compile(r"^\s*(?:i\s+|we\s+)?(?:copy|paste|enter|type|send|post|
 _AI_LEAD = _rx("answer", "explain", "personali[sz]", "tailor", "write", "draft", "summari[sz]", "extract", "translat",
                "classif", "categori[sz]", "work out", "figure out")
 
+_APPS = ("crm|hubspot|salesforce|pipedrive|zoho|quickbooks|xero|shopify|stripe|slack|teams|trello|asana|notion|airtable|"
+         "jira|system|portal|app|database|erp|calendar|dashboard")
 _TOOLS: list[tuple[Tool, re.Pattern[str]]] = [
+    # where the data goes wins over what it mentions: "Copy their email into the CRM" touches the CRM
+    (Tool.SPREADSHEET, _rx(r"(?:into|in|to|onto) (?:the |our |my |a )?(?:[\w-]+ ){0,3}(?:spreadsheet|sheet|excel|tracker)\b")),
+    (Tool.API, _rx(r"(?:into|in|to|on) (?:the |our |my |a )?(?:[\w-]+ ){0,3}(?:" + _APPS + r")\b")),
     (Tool.API, _rx("(?:download|export|fetch) .{0,60}from (?:the |our |my )?(?:crm|shopify|stripe|quickbooks|xero|hubspot|"
                    "salesforce|pipedrive|zoho|system|portal|app|website|dashboard|erp)")),
     (Tool.SPREADSHEET, _rx("spreadsheet", "sheet", "excel", "csv", "tracker", "\\bxlsx")),
