@@ -1,0 +1,11 @@
+{
+  "name": "n8n-check",
+  "private": true,
+  "description": "Runs n8n's own workflow validator on the generated workflow JSON files.",
+  "scripts": {
+    "check": "node check.mjs ../../examples/invoices.workflow.json ../../examples/leads.workflow.json ../../examples/report.workflow.json"
+  },
+  "dependencies": {
+    "@n8n/workflow-sdk": "0.42.7"
+  }
+}
