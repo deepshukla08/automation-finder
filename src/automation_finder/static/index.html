@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Automation finder</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Automation finder</h1>
+    <p class="sub">Describe a boring task you do by hand. See which steps a workflow can do, how many hours that saves
+      (with the formula), an n8n workflow you can import, and a one-page proposal.</p>
+  </header>
+
+  <section class="card" aria-labelledby="h-describe">
+    <h2 id="h-describe">1. Describe the process</h2>
+    <div class="examples" id="examples" aria-label="Examples"><span class="muted">Try an example:</span></div>
+    <label class="field">Name <input id="title" maxlength="120" value="My process"></label>
+    <label class="field">Steps, one per line. Add the time a step takes in brackets, like (5 min).
+      <textarea id="description" rows="8" maxlength="6000" placeholder="1. An order email arrives in the inbox
+2. Copy the order details into the spreadsheet (4 min)
+3. Write a confirmation email to the customer (5 min)
+4. Manager approves orders over 500 (2 min)"></textarea>
+    </label>
+    <div class="bar"><button class="primary" id="map">Map the steps</button><span class="status" id="map-status" role="status"></span></div>
+  </section>
+
+  <section class="card" id="steps-card" hidden aria-labelledby="h-steps">
+    <h2 id="h-steps">2. Check the steps and enter the times</h2>
+    <p class="muted small" id="map-source"></p>
+    <div class="table-wrap"><table id="steps">
+      <thead><tr><th>#</th><th>Step</th><th>Who does it after automation</th><th>Minutes per run</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <div class="inputs">
+      <label class="field">Runs per month <input id="runs" type="number" min="0.01" step="any" value="100" required></label>
+      <label class="field">AI share (%) <input id="ai-share" type="number" min="0" max="100" step="1" value="75">
+        <span class="hint">How much of an AI step's time the model takes over. Your assumption.</span></label>
+      <label class="field">Cost of an hour (optional) <input id="cost" type="number" min="0" step="any" placeholder="e.g. 30"></label>
+      <label class="field">Currency <input id="currency" maxlength="3" value="USD"></label>
+    </div>
+    <div class="bar"><button class="primary" id="plan">Build the plan</button><span class="status" id="plan-status" role="status"></span></div>
+  </section>
+
+  <section class="card" id="result-card" hidden aria-labelledby="h-result">
+    <h2 id="h-result">3. Result</h2>
+    <div class="big"><span id="hours">0</span> hours saved per month <span class="muted" id="hours-of"></span></div>
+    <div class="muted" id="value"></div>
+    <details open><summary>How this was worked out</summary>
+      <ul id="worked"></ul>
+      <p class="small muted" id="formula"></p>
+    </details>
+    <p class="warn" id="wf-errors" hidden></p>
+    <div class="bar">
+      <button id="dl-json">Download n8n workflow (.json)</button>
+      <button id="copy-json">Copy workflow JSON</button>
+      <button id="dl-md">Download proposal (.md)</button>
+      <button id="copy-md">Copy proposal</button>
+      <span class="status" id="copy-status" role="status"></span>
+    </div>
+    <p class="small muted">In n8n: Workflows, Import from file (or paste the JSON on the canvas). Then connect your own
+      accounts in each node and fill the empty fields.</p>
+    <h3>Proposal</h3>
+    <pre id="proposal"></pre>
+  </section>
+
+  <p class="foot">Runs without API keys: the step mapping uses fixed rules. With <code>FINDER_LLM=anthropic</code> a model
+    suggests the mapping and code checks every field. Times, prices and hours always come from what you type.</p>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

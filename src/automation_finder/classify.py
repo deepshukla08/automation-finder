@@ -31,7 +31,9 @@ _HUMAN = _rx("call(?:s|ing)? (?:the |them|him|her|back)", "(?:phone|ring) (?:the
              "judg", "persuad", "apolog", "handle (?:the )?complaint", "talk to", "chase .* by phone", "inspect",
              "sign (?:the )?contract", "pick (?:the )?best", "choose")
 _AI = _rx("read(?:s|ing)? (?:the |each |every )?(?:email|mail|message|attachment|pdf|invoice|receipt|cv|resume|document|contract|request|text)",
-          "extract", "summari[sz]", "summary", "(?:write|draft) (?:a |the )?(?:short |quick |brief )?(?:reply|response|answer|email|summary|note|report)", "categori[sz]", "classif", "sort (?:the )?(?:emails|messages|requests)", "tag ",
+          "extract", "summari[sz]", "summary",
+          "(?:write|draft) (?:a |the )?(?:short |quick |brief )?(?:reply|response|answer|email|summary|note|report)",
+          "categori[sz]", "classif", "sort (?:the )?(?:emails|messages|requests)", "tag ",
           "draft", "write (?:a |the )?(?:reply|response|answer|email|summary|description|report)", "reply to",
           "respond to", "translat", "figure out", "work out what", "understand", "pull out", "find the (?:amount|total|date|name)",
           "check (?:what|which|if the (?:email|message))", "sentiment", "proofread", "rewrite")

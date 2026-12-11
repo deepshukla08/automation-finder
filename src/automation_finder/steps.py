@@ -11,7 +11,7 @@ from dataclasses import dataclass
 MAX_STEPS = 40
 MAX_STEP_CHARS = 300
 
-_BULLET = re.compile(r"^\s*(?:[-*•–>]+|\(?\d{1,2}[.):]|\(?[a-zA-Z][.)]|step\s+\d+\s*[:.\-)]?)\s+", re.I)
+_BULLET = re.compile(r"^\s*(?:[-*\u2022\u2013>]+|\(?\d{1,2}[.):]|\(?[a-zA-Z][.)]|step\s+\d+\s*[:.\-)]?)\s+", re.I)
 _SPLIT_PARA = re.compile(
     r"(?:(?<=[.;!?])\s+|,\s*(?=(?:and\s+)?then\b)|\s+(?=(?:and\s+then|then|after\s+that|afterwards|next|finally|lastly)\b))",
     re.I,
