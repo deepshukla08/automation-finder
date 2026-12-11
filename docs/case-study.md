@@ -36,6 +36,8 @@ in one screen:
 - The three example workflows pass **n8n's own validator** (`validateWorkflow` from `@n8n/workflow-sdk` 0.42.7 with the
   2.49.9 node parameter schemas) with 0 errors and 0 warnings. I confirmed that check catches a wrong parameter value
   and an unknown node version before relying on it.
+- Docker image built and run (`/health`, `/api/map` answered) from a copy of the build context that trusts the
+  build sandbox's TLS proxy; the committed Dockerfile is unchanged.
 - Headless Chromium run of the page: each example maps, estimates and downloads a workflow; editing a step and rebuilding
   changes the hours as expected (30 h to 33 h); no horizontal scroll at 390 px; no page errors.
 
@@ -43,4 +45,3 @@ in one screen:
 
 - Importing into a live n8n instance (n8n 2.49.9 needs Node 24; my sandbox had Node 22).
 - A live Claude call (no API key in the build environment; the adapter is tested with a fake client).
-- The Docker image build (Docker Hub rate-limited the base image pull).
