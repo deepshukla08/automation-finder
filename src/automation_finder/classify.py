@@ -142,7 +142,6 @@ class RuleClassifier:
         return _with_trigger(ProcessMap(title=title, trigger=trigger_for(steps[0].text), steps=out, source=self.name))
 
 
-PROMPT_VERSION = "map.v1"
 PROMPT = """You sort the steps of a small business's manual process into who should do each step after automation.
 
 For every step return:
